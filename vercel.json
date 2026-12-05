@@ -2,7 +2,6 @@
   "version": 2,
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/", "destination": "/deposit.html" },
-    { "source": "/api/create-deposit", "destination": "/create-deposit.js" }
+    { "source": "/", "destination": "/deposit.html" }
   ]
 }
