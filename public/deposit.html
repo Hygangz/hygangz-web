@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>HYGANGZ HUB - NẠP COIN HỆ LỎ</title>
+    <style>
+        body { background: #0b0b0b; color: #fff; font-family: 'Segoe UI', sans-serif; padding: 40px; }
+        .container { max-width: 900px; margin: auto; background: #141414; padding: 30px; border-radius: 16px; box-shadow: 0 0 20px rgba(255, 51, 102, 0.15); }
+        h1 { color: #ff3366; text-align: center; font-size: 28px; margin-bottom: 30px; text-transform: uppercase; }
+        .status-bar { display: flex; gap: 20px; background: #222; padding: 15px; border-radius: 8px; margin-bottom: 25px; font-weight: bold; justify-content: center; }
+        .pack-container { display: flex; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; }
+        .pack-card { flex: 1; min-width: 200px; background: #1e1e1e; padding: 15px; border-radius: 10px; border: 2px solid #333; text-align: center; cursor: pointer; transition: 0.3s; }
+        .pack-card:hover, .pack-card.active { border-color: #ff3366; background: #251218; }
+        .pack-title { font-weight: bold; font-size: 16px; margin-bottom: 5px; color: #ffcc00; }
+        .pack-price { font-size: 20px; font-weight: bold; margin-bottom: 5px; }
+        .pack-desc { font-size: 12px; color: #aaa; }
+        .custom-amount { width: 100%; padding: 12px; background: #222; border: 2px solid #333; color: #fff; border-radius: 8px; font-size: 16px; box-sizing: border-box; margin-bottom: 20px; }
+        .custom-amount:focus { border-color: #ff3366; outline: none; }
+        .payment-zone { display: flex; gap: 30px; margin-top: 30px; border-top: 1px solid #222; padding-top: 30px; display: none; }
+        .qr-box img { max-width: 230px; border: 4px solid #fff; border-radius: 10px; background: #fff; }
+        .btn-confirm { width: 100%; background: linear-gradient(45deg, #ff3366, #ff6699); color: #fff; border: none; padding: 14px; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; margin-top: 15px; }
+        .warning-box { background: #331a1a; border: 1px solid #ff3333; padding: 12px; border-radius: 8px; color: #ff9999; font-size: 13px; line-height: 1.4; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🚀 Nạp Tiền Hệ Lỏ - Tải Bản VIP Siêu Tốc 🚀</h1>
+
+    <div class="status-bar">
+        <span>Tài khoản: Học_Sinh_Lỏ_Gamer</span>
+    </div>
+    
+    <h3>1. Chọn Gói Lỏ Hoặc Nhập Số Tiền Tự Do (Tối thiểu 20k - Tối đa 10 triệu):</h3>
+    <div class="pack-container">
+        <div class="pack-card" onclick="selectPack(50000, 'Gói Member Lỏ')">
+            <div class="pack-title">📦 Gói Member Lỏ</div>
+            <div class="pack-price">50.000đ</div>
+            <div class="pack-desc">Vượt nhanh 14 link VIP. Nhịn 2 bát phở là có ngay bản mượt kkk.</div>
+        </div>
+        <div class="pack-card" onclick="selectPack(100000, 'Gói Dân Chơi Lỏ')">
+            <div class="pack-title">🏆 Gói Dân Chơi Lỏ</div>
+            <div class="pack-price">100.000đ</div>
+            <div class="pack-desc">Vượt nhanh 30 link VIP. Làm đại ca phòng máy trường học liền.</div>
+        </div>
+        <div class="pack-card" onclick="selectPack(360000, 'Gói Đấng Lỏ Vương')">
+            <div class="pack-title">👑 Gói Đấng Lỏ Vương</div>
+            <div class="pack-price">360.000đ</div>
+            <div class="pack-desc">Bất tử 30 ngày. Tải free mọi bản VIP (Tối đa 30 link/ngày).</div>
+        </div>
+    </div>
+
+    <input type="number" id="customAmount" class="custom-amount" placeholder="Hoặc tự gõ số tiền muốn nạp tùy ý lẻ vào đây..." oninput="customAmountInput()">
+
+    <div id="paymentZone" class="payment-zone">
+        <div style="text-align: center; flex: 1;" class="qr-box">
+            <h4 style="color: #ff3366; margin-top: 0;">Quét mã QR để tự điền Tiền + NDCK</h4>
+            <img id="qrImage" src="" alt="Đang tải mã QR...">
+            <p style="font-size: 11px; color: #777; margin-top: 8px;">Dùng Ngân hàng hoặc ví MoMo, ZaloPay quét phát ăn ngay</p>
+        </div>
+        <div style="flex: 1.3; display: flex; flex-direction: column; gap: 8px;">
+            <h4 style="margin-top: 0;">Thông tin chuyển khoản thủ công</h4>
+            <div style="background: #1c1c1c; padding: 12px; border-radius: 8px; font-size: 14px;">
+                <p style="margin: 4px 0;">🏦 <b>Ngân hàng:</b> MB BANK</p>
+                <p style="margin: 4px 0;">🔢 <b>Số tài khoản:</b> 0947980353</p>
+                <p style="margin: 4px 0;">👤 <b>Chủ tài khoản:</b> LA BAO HY</p>
+                <p style="margin: 4px 0; color: #ffcc00;">📝 <b>Nội dung (NDCK):</b> <b id="textNdck"></b></p>
+            </div>
+            <div class="warning-box">
+                🛑 <b>QUY TẮC XỬ LÝ SỰ CỐ: Giao dịch được quét mã tự động điền thông tin. Trường hợp cố tình chỉnh sửa nội dung làm SAI nội dung chuyển khoản (NDCK), Admin sẽ áp dụng mức phạt trừ 10% giá trị nạp khi xử lý duyệt tay thủ công.</b>
+            </div>
+            <button class="btn-confirm" id="btnSubmit" onclick="sendOrderToAdmin()">🚀 Tôi đã chuyển tiền thành công</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let selectedAmount = 0;
+    let selectedPackage = "Nạp xu tùy chỉnh";
+    let currentOrderId = Math.floor(1000 + Math.random() * 9000); 
+
+    function selectPack(amount, name) {
+        document.querySelectorAll('.pack-card').forEach(c => c.classList.remove('active'));
+        document.getElementById('customAmount').value = '';
+        event.currentTarget.classList.add('active');
+        generateQR(amount, name);
+    }
+
+    function customAmountInput() {
+        document.querySelectorAll('.pack-card').forEach(c => c.classList.remove('active'));
+        let amount = parseInt(document.getElementById('customAmount').value);
+        generateQR(amount, "Nạp xu tùy chỉnh");
+    }
+
+    function generateQR(amount, packageName) {
+        if (!amount || amount < 20000 || amount > 10000000) {
+            document.getElementById('paymentZone').style.display = 'none';
+            return;
+        }
+        selectedAmount = amount;
+        selectedPackage = packageName;
+        let ndck = `HYGANGZ_${currentOrderId}`;
+        // Dòng link API VietQR động thế hệ mới sửa lỗi không hiển thị ảnh
+        document.getElementById('qrImage').src = `https://vietqr.io{amount}&addInfo=${ndck}&accountName=LA%20BAO%20HY`;
+        document.getElementById('textNdck').innerText = ndck;
+        document.getElementById('paymentZone').style.display = 'flex';
+    }
+
+    function sendOrderToAdmin() {
+        document.getElementById('btnSubmit').disabled = true;
+        document.getElementById('btnSubmit').innerText = "⏳ Đang gửi đơn lên đấng...";
+        
+        fetch('/api/create-deposit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ orderId: currentOrderId, amount: selectedAmount, packageName: selectedPackage, username: "Học_Sinh_Lỏ_Gamer" })
+        }).then(() => {
+            alert("Đã gửi thông báo lên máy Admin thành công! Bạn vui lòng giữ màn hình này, khi Admin check tài khoản MB Bank bấm Duyệt trên Telegram hệ thống sẽ ghi nhận.");
+            document.getElementById('btnSubmit').innerText = "🚀 Đã thông báo - Chờ duyệt";
+        });
+    }
+</script>
+</body>
+</html>
+s
